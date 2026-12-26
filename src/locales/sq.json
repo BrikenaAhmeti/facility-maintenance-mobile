@@ -1,0 +1,64 @@
+{
+  "appName": "DomusCare",
+  "settings": "Cilësimet",
+  "back": "Kthehu",
+  "notFound": {
+    "title": "Faqja nuk u gjet",
+    "continue": "Shko në faqen kryesore"
+  },
+  "language": {
+    "title": "Gjuha",
+    "en": "English",
+    "sq": "Shqip"
+  },
+  "appearance": {
+    "title": "Pamja",
+    "system": "Sipas sistemit",
+    "light": "E çelët",
+    "dark": "E errët"
+  },
+  "brand": {
+    "title": "Tema e markës",
+    "olive-and-gold": "Olive & Gold",
+    "oxblood-and-sand": "Oxblood & Sand",
+    "midnight-and-brass": "Midnight & Brass",
+    "charcoal-and-terracotta": "Charcoal & Terracotta",
+    "reset": "Rikthe pamjen fillestare"
+  },
+  "auth": {
+    "title": "Hyr",
+    "description": "Përdor llogarinë tënde në DomusCare për të vazhduar.",
+    "email": "Adresa e emailit",
+    "password": "Fjalëkalimi",
+    "showPassword": "Shfaq",
+    "hidePassword": "Fshih",
+    "showPasswordLabel": "Shfaq fjalëkalimin",
+    "hidePasswordLabel": "Fshih fjalëkalimin",
+    "signingIn": "Duke hyrë…",
+    "signOut": "Dil",
+    "errors": {
+      "email": "Shkruaj një adresë të vlefshme emaili.",
+      "password": "Shkruaj fjalëkalimin.",
+      "invalidCredentials": "Adresa e emailit ose fjalëkalimi është i pasaktë.",
+      "accountUnavailable": "Kjo llogari nuk është e disponueshme. Kontakto administratorin.",
+      "tryLater": "Shumë përpjekje. Provo përsëri pas disa minutash.",
+      "unavailable": "Hyrja nuk u arrit. Provo përsëri.",
+      "notConfigured": "Hyrja nuk është e disponueshme në këtë version të aplikacionit."
+    }
+  },
+  "workspace": {
+    "account": "Ke hyrë si",
+    "admin": "Administrimi",
+    "dispatch": "Dispeçeria",
+    "client": "Prona ime",
+    "tech": "Puna ime"
+  },
+  "roles": {
+    "platform_admin": "Administrator i platformës",
+    "dispatcher": "Dispeçer",
+    "our_technician": "Teknik i platformës",
+    "client_admin": "Administrator i klientit",
+    "client_user": "Anëtar i klientit",
+    "client_technician": "Teknik i klientit"
+  }
+}

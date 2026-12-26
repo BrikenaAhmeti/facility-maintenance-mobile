@@ -1,0 +1,64 @@
+{
+  "appName": "DomusCare",
+  "settings": "Settings",
+  "back": "Back",
+  "notFound": {
+    "title": "Page not found",
+    "continue": "Go to home"
+  },
+  "language": {
+    "title": "Language",
+    "en": "English",
+    "sq": "Shqip"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "brand": {
+    "title": "Brand theme",
+    "olive-and-gold": "Olive & Gold",
+    "oxblood-and-sand": "Oxblood & Sand",
+    "midnight-and-brass": "Midnight & Brass",
+    "charcoal-and-terracotta": "Charcoal & Terracotta",
+    "reset": "Reset appearance"
+  },
+  "auth": {
+    "title": "Sign in",
+    "description": "Use your DomusCare account to continue.",
+    "email": "Email address",
+    "password": "Password",
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "showPasswordLabel": "Show password",
+    "hidePasswordLabel": "Hide password",
+    "signingIn": "Signing in…",
+    "signOut": "Sign out",
+    "errors": {
+      "email": "Enter a valid email address.",
+      "password": "Enter your password.",
+      "invalidCredentials": "The email address or password is incorrect.",
+      "accountUnavailable": "This account is unavailable. Contact your administrator.",
+      "tryLater": "Too many attempts. Try again in a few minutes.",
+      "unavailable": "Could not reach sign-in. Try again.",
+      "notConfigured": "Sign-in is unavailable on this build."
+    }
+  },
+  "workspace": {
+    "account": "Signed in as",
+    "admin": "Administration",
+    "dispatch": "Dispatch",
+    "client": "My property",
+    "tech": "My work"
+  },
+  "roles": {
+    "platform_admin": "Platform administrator",
+    "dispatcher": "Dispatcher",
+    "our_technician": "Platform technician",
+    "client_admin": "Client administrator",
+    "client_user": "Client member",
+    "client_technician": "Client technician"
+  }
+}

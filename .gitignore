@@ -1,0 +1,16 @@
+node_modules/
+!/.gitignore
+.expo/
+dist/
+coverage/
+android/
+ios/
+expo-env.d.ts
+.env
+.env.*
+!.env.example
+.DS_Store
+*.jks
+*.keystore
+*.p12
+*.mobileprovision

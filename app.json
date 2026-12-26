@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "DomusCare",
+    "slug": "facility-maintenance-mobile",
+    "version": "1.0.0",
+    "scheme": "domuscare",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/brand/olive-and-gold.png",
+    "ios": {
+      "bundleIdentifier": "com.domuscare.mobile",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.domuscare.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/olive-and-gold.png",
+        "backgroundColor": "#384238"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": ["en", "sq"],
+            "android": ["en", "sq"]
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#E9E5D9",
+          "image": "./assets/brand/olive-and-gold.png",
+          "imageWidth": 88,
+          "dark": {
+            "backgroundColor": "#1D251F"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
