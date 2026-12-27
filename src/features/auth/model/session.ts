@@ -8,12 +8,19 @@ export type User = {
 
 export type Session = {
   user: User;
+  accessToken: string;
   refreshToken: string;
   expiresAt: number;
 };
 
 export type LoginIssue =
-  'invalidCredentials' | 'accountUnavailable' | 'tryLater' | 'unavailable' | 'notConfigured';
+  | 'invalidCredentials'
+  | 'accountUnavailable'
+  | 'tryLater'
+  | 'network'
+  | 'timeout'
+  | 'unavailable'
+  | 'notConfigured';
 
 export type LoginResult = { session: Session } | { issue: LoginIssue };
 

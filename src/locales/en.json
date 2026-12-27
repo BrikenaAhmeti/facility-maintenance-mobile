@@ -2,6 +2,8 @@
   "appName": "DomusCare",
   "settings": "Settings",
   "back": "Back",
+  "retry": "Try again",
+  "retrying": "Trying again…",
   "notFound": {
     "title": "Page not found",
     "continue": "Go to home"
@@ -42,12 +44,15 @@
       "invalidCredentials": "The email address or password is incorrect.",
       "accountUnavailable": "This account is unavailable. Contact your administrator.",
       "tryLater": "Too many attempts. Try again in a few minutes.",
+      "network": "Could not connect. Check your connection and try again.",
+      "timeout": "The server took too long to respond. Try again.",
       "unavailable": "Could not reach sign-in. Try again.",
       "notConfigured": "Sign-in is unavailable on this build."
     }
   },
   "workspace": {
     "account": "Signed in as",
+    "profileUnavailable": "Your account details could not be refreshed.",
     "admin": "Administration",
     "dispatch": "Dispatch",
     "client": "My property",

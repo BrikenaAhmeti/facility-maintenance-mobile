@@ -2,6 +2,8 @@
   "appName": "DomusCare",
   "settings": "Cilësimet",
   "back": "Kthehu",
+  "retry": "Provo përsëri",
+  "retrying": "Duke provuar përsëri…",
   "notFound": {
     "title": "Faqja nuk u gjet",
     "continue": "Shko në faqen kryesore"
@@ -42,12 +44,15 @@
       "invalidCredentials": "Adresa e emailit ose fjalëkalimi është i pasaktë.",
       "accountUnavailable": "Kjo llogari nuk është e disponueshme. Kontakto administratorin.",
       "tryLater": "Shumë përpjekje. Provo përsëri pas disa minutash.",
+      "network": "Lidhja nuk u arrit. Kontrollo rrjetin dhe provo përsëri.",
+      "timeout": "Serveri nuk u përgjigj në kohë. Provo përsëri.",
       "unavailable": "Hyrja nuk u arrit. Provo përsëri.",
       "notConfigured": "Hyrja nuk është e disponueshme në këtë version të aplikacionit."
     }
   },
   "workspace": {
     "account": "Ke hyrë si",
+    "profileUnavailable": "Të dhënat e llogarisë nuk u përditësuan.",
     "admin": "Administrimi",
     "dispatch": "Dispeçeria",
     "client": "Prona ime",

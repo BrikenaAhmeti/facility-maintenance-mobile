@@ -10,6 +10,7 @@ import {
   PreferencesProvider,
   usePreferences,
 } from '@/features/settings/viewmodel/preferences-provider';
+import { QueryProvider } from '@/viewmodel/query-provider';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -57,9 +58,11 @@ const RootNavigator = () => {
 const RootLayout = () => (
   <SafeAreaProvider>
     <PreferencesProvider>
-      <SessionProvider>
-        <RootNavigator />
-      </SessionProvider>
+      <QueryProvider>
+        <SessionProvider>
+          <RootNavigator />
+        </SessionProvider>
+      </QueryProvider>
     </PreferencesProvider>
   </SafeAreaProvider>
 );

@@ -8,7 +8,7 @@ import { getWorkspace } from '../model/access';
 import { useSession } from '../viewmodel/session-provider';
 
 export const WorkspaceScreen = () => {
-  const { user, signOut } = useSession();
+  const { user, signOut, profileIssue, refreshingProfile, retryProfile } = useSession();
   const { copy, palette } = usePreferences();
   if (!user) return null;
 
@@ -30,6 +30,25 @@ export const WorkspaceScreen = () => {
           {copy.roles[user.role]}
         </AppText>
       </View>
+      {profileIssue && (
+        <View>
+          <AppText
+            accessibilityRole="alert"
+            accessibilityLiveRegion="polite"
+            style={{ color: palette.error }}
+          >
+            {profileIssue === 'unavailable'
+              ? copy.workspace.profileUnavailable
+              : copy.auth.errors[profileIssue]}
+          </AppText>
+          <Action
+            label={refreshingProfile ? copy.retrying : copy.retry}
+            disabled={refreshingProfile}
+            accessibilityState={{ busy: refreshingProfile }}
+            onPress={retryProfile}
+          />
+        </View>
+      )}
       <Action label={copy.auth.signOut} onPress={signOut} />
     </Screen>
   );

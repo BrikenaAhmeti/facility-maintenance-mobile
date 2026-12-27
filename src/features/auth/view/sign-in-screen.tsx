@@ -59,6 +59,8 @@ export const SignInScreen = () => {
   const form = useSignIn();
   const passwordInput = useRef<ComponentRef<typeof TextInput>>(null);
   const auth = copy.auth;
+  const retry = form.issue === 'network' || form.issue === 'timeout';
+  const submitLabel = retry ? copy.retry : auth.title;
 
   return (
     <Screen>
@@ -120,7 +122,7 @@ export const SignInScreen = () => {
         )}
         <Action
           kind="primary"
-          label={form.busy ? auth.signingIn : auth.title}
+          label={form.busy ? auth.signingIn : submitLabel}
           disabled={form.busy}
           accessibilityState={{ busy: form.busy }}
           onPress={() => void form.submit()}

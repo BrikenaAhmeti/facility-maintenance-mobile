@@ -1,17 +1,11 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales } from 'expo-localization';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import { translations } from '@/locales/translations';
-import {
-  decodePreferences,
-  defaultPreferences,
-  resolveColorMode,
-  type Preferences,
-} from '../model/preferences';
+import { defaultPreferences, resolveColorMode, type Preferences } from '../model/preferences';
+import { loadPreferences, savePreferences } from '../model/preferences-storage';
 import { getPalette } from '../model/theme';
 
-const preferencesKey = 'domuscare:preferences';
 
 type PreferencesContext = {
   ready: boolean;
@@ -33,19 +27,16 @@ export const PreferencesProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     let mounted = true;
-    const load = async () => {
-      const value = await AsyncStorage.getItem(preferencesKey).catch(() => null);
-      if (mounted) setStored(decodePreferences(value, defaults));
-    };
-    void load();
+    void loadPreferences(defaults).then((value) => {
+      if (mounted) setStored(value);
+    });
     return () => {
       mounted = false;
     };
   }, [defaults]);
 
   useEffect(() => {
-    if (stored)
-      void AsyncStorage.setItem(preferencesKey, JSON.stringify(stored)).catch(() => undefined);
+    if (stored) void savePreferences(stored);
   }, [stored]);
 
   const updatePreferences = (changes: Partial<Preferences>) =>

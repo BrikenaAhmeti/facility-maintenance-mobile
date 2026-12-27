@@ -10,16 +10,38 @@ Use Node 22.19.0 or a compatible version and install dependencies.
 
 ```sh
 npm ci
-cp .env.example .env
 ```
 
-Set `EXPO_PUBLIC_IDENTITY_URL` to Identity's base URL, including `/api/v1`. Use
-`http://127.0.0.1:3001/api/v1` for the iOS Simulator or `http://10.0.2.2:3001/api/v1` for
-the standard Android emulator when Identity is running on the host. On an Android device
-connected via USB, `adb reverse tcp:3001 tcp:3001` lets the app use the loopback URL. Use a
-trusted HTTPS address for a shared environment. Expo exposes `EXPO_PUBLIC_` variables to the app.
-Keep credentials out of them. The [backend repository](https://github.com/BrikenaAhmeti/facility-maintenance-backend)
-has the local stack setup for Identity.
+### API connections
+
+In development the app uses the iOS Simulator's `127.0.0.1` or the Android emulator's
+`10.0.2.2` to reach the host. Run the services on the ports below. Android reaches the host's
+IPv4 loopback address. [Android emulator networking](https://developer.android.com/studio/run/emulator-networking-address)
+
+See the [backend repository](https://github.com/BrikenaAhmeti/facility-maintenance-backend)
+for the local service setup.
+
+| Service | Port | Base URL override |
+| --- | --- | --- |
+| Identity | 3001 | `EXPO_PUBLIC_IDENTITY_URL` |
+| Property | 3002 | `EXPO_PUBLIC_PROPERTY_URL` |
+| Maintenance | 3000 | `EXPO_PUBLIC_MAINTENANCE_URL` |
+| Notifications | 3003 | `EXPO_PUBLIC_NOTIFICATIONS_URL` |
+
+For a physical phone or release build, copy `.env.example` to `.env` and set
+`EXPO_PUBLIC_API_GATEWAY_URL` to a device-reachable HTTPS gateway with a certificate the device
+trusts. The gateway must route the services' `/api/v1` paths. For separate hosts, set the
+individual HTTPS bases in the table. Each service override takes precedence over the gateway.
+An origin with or without `/api/v1` works. Restart the development server and reload the app
+after changing the bases.
+
+For an Android phone connected over USB, `adb reverse tcp:3001 tcp:3001` forwards Identity.
+Repeat for the other three ports and set their overrides to the corresponding
+`http://127.0.0.1:<port>/api/v1` addresses in a development build.
+
+Keep server credentials and private keys out of the mobile repository and its environment files.
+`EXPO_PUBLIC_` values appear in the app bundle. The API variables take URL bases only.
+[Expo environment variables](https://docs.expo.dev/guides/environment-variables/)
 
 ### Android
 
@@ -42,13 +64,19 @@ For the iOS Simulator, use Xcode and CocoaPods and run `npm run ios`.
 
 - `src/app` contains the Expo Router routes and route guards.
 - `src/features/auth` and `src/features/settings` use `model`, `viewmodel` and `view` folders.
-  The Identity HTTP calls live under `auth/api`.
+  HTTP calls and preference storage live in models. View-models manage screen and request state.
+- `src/model` contains the shared JSON API client and service bases.
 - `src/locales` contains the typed English and Albanian dictionaries.
 
 Platform admins go to `/admin`, dispatchers to `/dispatch`, client admins and members to
 `/client`, and both technician roles to `/tech`. Guests can sign in or open Settings.
 Sessions are held in memory for this app foundation. The next launch asks for sign-in.
 Identity and the other APIs enforce permissions for their data.
+
+Requests send the current app language and time out after 12 seconds. TanStack Query keeps the
+profile in memory for the active session and retries a transient read failure once. The sign-in
+and profile screens offer a retry action after a connection failure. Sign-in attempts are sent
+only when submitted.
 
 ## Checks
 
